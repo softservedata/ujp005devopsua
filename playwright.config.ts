@@ -1,6 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
+ * Read environment variables from .env file.
+ * Run the command in your project terminal to install the dependency
+ * npm install dotenv --save-dev
+ */
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+/**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
@@ -34,6 +43,16 @@ export default defineConfig({
     headless: false,
     launchOptions: {
       slowMo: 1000,
+    },
+    //
+    baseURL: 'https://api.github.com',
+    extraHTTPHeaders: {
+      // We set this header per GitHub guidelines.
+      //'Accept': 'application/vnd.github.v3+json',
+      'Accept': 'application/vnd.github+json',
+      // Add authorization token to all requests.
+      // Assuming personal access token available in the environment.
+      'Authorization': `token ${process.env.GITHUB_TOKEN}`,
     },
   },
 
